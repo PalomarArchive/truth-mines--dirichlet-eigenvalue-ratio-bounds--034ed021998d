@@ -5,39 +5,49 @@ project:
   description: >-
     Standalone Lean 4.35.0 formalization over Mathlib proving universal upper bounds for the ratios
     of the first three Dirichlet Laplacian eigenvalues 0 < lam1 <= lam2 <= lam3 of any bounded open
-    planar domain Omega subset R^2 equipped with a weak first-three Dirichlet spectrum
-    (DirichletFirstThreeSpectrum Omega). Under the sole external spectral theorem hypothesis
-    lam2 / lam1 <= (j_{1,1} / j_{0,1})^2 (Ashbaugh-Benguria 1992, doi:10.2307/2946578), Theorem 1.1
-    proves lam3 / lam1 < 3775663 / 1024000 (< 3.6872, improving upon the cited 3.83103 benchmark of
+    planar domain Omega subset R^2 equipped with a sufficient weak-spectral interface
+    (DirichletFirstThreeSpectrum Omega, where rayleigh_lam3 requires S.lam3 only to be a lower
+    bound on Rayleigh quotients orthogonal to u1 and u2, so applying the bounds to the actual
+    Dirichlet spectrum relies externally on the classical min-max theorem to supply the true third
+    eigenvalue lam3). Under the sole external spectral theorem hypothesis lam2 / lam1 <=
+    (j_{1,1} / j_{0,1})^2 (Ashbaugh-Benguria 1992, doi:10.2307/2946578), Theorem 1.1 proves
+    lam3 / lam1 < 3775663 / 1024000 (< 3.6872, improving upon the cited 3.83103 benchmark of
     Ashbaugh-Benguria 1996) and (lam2 + lam3) / lam1 < 5400747 / 1024000 (< 5.2742, improving upon
-    the cited 5.3507 benchmark of Chen-Zheng 2011); wider priority claims beyond these two cited
-    benchmarks are left open because no exhaustive literature search was performed.
+    the cited 5.3507 benchmark of Chen-Zheng 2011); because no exhaustive literature search was
+    performed, universal novelty beyond these two named benchmarks (whether equivalent or stronger
+    estimates have already appeared elsewhere) is unknown.
     The formalization combines: (1) concrete C^1_c(Omega), H^1_0(Omega), and W^{1,1}_0(Omega)
-    Sobolev calculus from Mathlib primitives, including agreement with Mathlib's Laplacian on
-    EuclideanSpace R (Fin 2), Green's first identity, and truncated-power closure u^s in H^1_0(Omega)
-    for s > 1; (2) a Lean formalization from Mathlib primitives of the planar (n = m = 2) case of
-    Yang's first inequality (Yang 1991, yang_first_inequality_planar), following Yang's projected
-    coordinate trial-function and Cauchy-Schwarz argument in H^1_0(Omega) to cover lam2 / lam1 <=
-    189 / 125; (3) alternating-series remainder bounds on the first positive zeros j_{0,1}, j_{1,1}
-    of Mathlib's Complex.besselJ proving (j_{1,1} / j_{0,1})^2 < 367067281 / 144576576 < 2539 /
-    1000; and (4) an original 29-moment semidefinite relaxation of affine-weighted trial functions
-    built from f_0 = u_1 and f_1 = u_1^beta / ||u_1^beta||_2, refuted over all (p, m, c) in
-    [0, infty) x [0, 1]^2 across 13 rational subintervals covering [189/125, 2539/1000] by 360
-    kernel-checked exact integer dual SDP certificates with shifted-Cholesky plus strict
-    diagonal-dominance witnesses and linear-size BSP coverage trees (Theorem 1.2). Under the
-    additional planar reciprocal-gap hypothesis of Li, Tang, and Zhang (2026 unrefereed preprint,
-    arXiv:2607.01135), Corollary 1.3 further gives (lam2 + lam3) / lam1 < 1345251 / 256000
-    (< 5.2549). Provenance: yang_first_inequality_planar formalizes the planar n = m = 2 case of
-    Yang (1991), while the eigenvalue-ratio bounds of Theorem 1.1, the 13-segment certified curve
-    of Theorem 1.2, and Corollary 1.3 are new results original to this formalization (accompanied
-    by self-contained Lean-verified bridges for the Laplacian, Green's first identity, and rational
-    enclosures of the classical Bessel zeros j_{0,1}, j_{1,1} and Ashbaugh-Benguria constant K).
-    Scope boundaries: constructing the spectral resolution of the Dirichlet Laplacian on general
-    bounded open planar domains or instantiating DirichletFirstThreeSpectrum Omega on a concrete
-    domain in Lean, proving the Ashbaugh-Benguria 1992 inequality in Lean, and proving the
-    reciprocal-gap hypothesis in Lean are outside the scope of this formalization. All 10 theorems
-    in Solution.lean are verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero
-    native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).
+    Sobolev calculus from Mathlib primitives (with weak gradients in MemH1Zero defined by
+    H^1(R^2)-norm Sobolev approximation from C^1_c(Omega) test functions) and truncated-power
+    closure u^s in H^1_0(Omega) for s > 1, accompanied separately by the classical C^2 Laplacian
+    comparison with Mathlib's Laplacian.laplacian after coordinate change and classical Green's
+    first identity pairing a C^2 function with a compactly supported C^1 test function; (2) a Lean
+    formalization from Mathlib primitives of the planar (n = m = 2) case of Yang's first inequality
+    (Yang 1991, yang_first_inequality_planar), following Yang's projected coordinate trial-function
+    and Cauchy-Schwarz argument in H^1_0(Omega) to cover lam2 / lam1 <= 189 / 125; (3)
+    alternating-series remainder bounds on the first positive zeros j_{0,1}, j_{1,1} of Mathlib's
+    Complex.besselJ proving (j_{1,1} / j_{0,1})^2 < 367067281 / 144576576 < 2539 / 1000; and (4) a
+    29-moment semidefinite relaxation of affine-weighted trial functions built from f_0 = u_1 and
+    f_1 = u_1^beta / ||u_1^beta||_2, refuted over all (p, m, c) in [0, infty) x [0, 1]^2 across 13
+    rational subintervals covering [189/125, 2539/1000] by 360 kernel-checked exact integer dual
+    SDP certificates with shifted-Cholesky plus strict diagonal-dominance witnesses and linear-size
+    BSP coverage trees (Theorem 1.2). Under the additional planar reciprocal-gap hypothesis of Li,
+    Tang, and Zhang (2026 unrefereed preprint, arXiv:2607.01135), Corollary 1.3 further gives
+    (lam2 + lam3) / lam1 < 1345251 / 256000 (< 5.2549). Provenance: yang_first_inequality_planar
+    formalizes the planar n = m = 2 case of Yang (1991), while the eigenvalue-ratio bounds of
+    Theorem 1.1, the 13-segment certified curve of Theorem 1.2, and Corollary 1.3 were obtained in
+    this project (accompanied by self-contained Lean-verified classical statements for the C^2
+    planar Laplacian and Green's first identity, and rational enclosures of the classical Bessel
+    zeros j_{0,1}, j_{1,1} and Ashbaugh-Benguria constant K), with global novelty beyond the named
+    benchmarks unknown. Scope boundaries: constructing the spectral resolution of the Dirichlet
+    Laplacian on general bounded open planar domains, instantiating DirichletFirstThreeSpectrum
+    Omega on a concrete domain in Lean, establishing the classical min-max theorem externally
+    supplying the true third eigenvalue lam3, formally relating MemH1Zero's Sobolev-approximated
+    weak gradient to a Mathlib weak derivative, proving the Ashbaugh-Benguria 1992 inequality in
+    Lean, and proving the reciprocal-gap hypothesis in Lean are outside the scope of this
+    formalization. All 10 theorems in Solution.lean are verified in Lean 4.35.0 with zero sorry
+    outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
+    Classical.choice, Quot.sound).
   authors:
     - Toru Tanaka
   responsible_maintainers:
@@ -66,16 +76,19 @@ sources:
       W^{1,1}_0(Omega) setting (DirichletFirstThreeSpectrum) from Mathlib primitives, following
       Yang's projected coordinate trial-function and Cauchy-Schwarz argument rather than taking
       Yang's inequality as an external hypothesis; it covers the regime lam2 / lam1 <= 189 / 125.
-      Separately from Yang (1991), the new eigenvalue-ratio upper bounds of Theorem 1.1
+      Separately from Yang (1991), the eigenvalue-ratio upper bounds of Theorem 1.1
       (planar_dirichlet_third_eigenvalue_ratio_lt and planar_dirichlet_sum_eigenvalue_ratio_lt),
       the 13-segment certified piecewise-affine upper-bound curve of Theorem 1.2
       (planar_dirichlet_certified_curve_lt, established via a 29-moment nonlinear-power SDP
       relaxation and 360 kernel-checked exact integer dual SDP certificates), and the conditional
-      reciprocal-gap bound of Corollary 1.3 (planar_dirichlet_reciprocal_gap_sum_ratio_lt) are
-      original results first presented in this formalization (by Toru Tanaka using the agentic LLM
-      workflow disclosed under automation); the remaining selected theorems supply self-contained
-      Lean-verified bridges for the planar Laplacian, Green's first identity, and rational
-      enclosures of the classical Bessel zeros j_{0,1}, j_{1,1} and Ashbaugh-Benguria constant K.
+      reciprocal-gap bound of Corollary 1.3 (planar_dirichlet_reciprocal_gap_sum_ratio_lt) were
+      obtained in this project (by Toru Tanaka using the agentic LLM workflow disclosed under
+      automation). They improve upon the specifically named benchmarks of Ashbaugh-Benguria (1996)
+      and Chen-Zheng (2011), while universal novelty outside those named benchmarks is unknown
+      because no exhaustive literature search was performed. The remaining selected theorems supply
+      self-contained Lean-verified classical statements for the C^2 planar Laplacian and Green's
+      first identity, and rational enclosures of the classical Bessel zeros j_{0,1}, j_{1,1} and
+      Ashbaugh-Benguria constant K.
   - title: "A Sharp Bound for the Ratio of the First Two Eigenvalues of Dirichlet Laplacians and Extensions"
     type: paper
     id: "doi:10.2307/2946578"
@@ -99,10 +112,10 @@ sources:
     note: >-
       Cited published benchmark establishing lam3 / lam1 <= 3.83103 and (lam2 + lam3) / lam1 <=
       5.50661 for bounded planar domains. Theorem 1.1 (planar_dirichlet_third_eigenvalue_ratio_lt),
-      which is original to this formalization (Toru Tanaka, with the agentic LLM workflow disclosed
-      under automation), improves upon this cited 3.83103 benchmark by proving lam3 / lam1 <
-      3775663 / 1024000 (< 3.6872) under hAB. Wider global-priority claims beyond the cited
-      benchmarks are left open.
+      obtained in this project (Toru Tanaka, with the agentic LLM workflow disclosed under
+      automation), improves upon this cited 3.83103 benchmark by proving lam3 / lam1 < 3775663 /
+      1024000 (< 3.6872) under hAB. Universal novelty beyond the named benchmarks is unknown
+      because no exhaustive literature search was performed.
   - title: "Bounds for ratios of the membrane eigenvalues"
     type: paper
     id: "doi:10.1016/j.jde.2010.10.009"
@@ -113,10 +126,11 @@ sources:
     relationship: background
     note: >-
       Cited published benchmark establishing (lam2 + lam3) / lam1 <= 5.3507 for bounded planar
-      Dirichlet domains. Theorem 1.1 (planar_dirichlet_sum_eigenvalue_ratio_lt), which is original
-      to this formalization (Toru Tanaka, with the agentic LLM workflow disclosed under automation),
-      improves upon this cited 5.3507 benchmark by proving (lam2 + lam3) / lam1 < 5400747 / 1024000
-      (< 5.2742) under hAB. Wider global-priority claims beyond the cited benchmarks are left open.
+      Dirichlet domains. Theorem 1.1 (planar_dirichlet_sum_eigenvalue_ratio_lt), obtained in this
+      project (Toru Tanaka, with the agentic LLM workflow disclosed under automation), improves
+      upon this cited 5.3507 benchmark by proving (lam2 + lam3) / lam1 < 5400747 / 1024000
+      (< 5.2742) under hAB. Universal novelty beyond the named benchmarks is unknown because no
+      exhaustive literature search was performed.
   - title: "Isoperimetric and universal inequalities for eigenvalues"
     type: paper
     id: "doi:10.1017/CBO9780511566165.007"
@@ -157,10 +171,10 @@ sources:
     relationship: background
     note: >-
       Introduced nonlinear power trial functions u_1^beta for the third planar membrane eigenvalue,
-      motivating the two-mode family {u_1, u_1^beta / ||u_1^beta||_2} used in the original
-      29-moment semidefinite relaxation and 360 kernel-checked exact integer dual SDP certificates
+      motivating the two-mode family {u_1, u_1^beta / ||u_1^beta||_2} used in the 29-moment
+      semidefinite relaxation and 360 kernel-checked exact integer dual SDP certificates
       establishing Theorem 1.2 (planar_dirichlet_certified_curve_lt) and Theorem 1.1 in this
-      formalization.
+      project.
   - title: "Range of the First Three Eigenvalues of the Planar Dirichlet Laplacian"
     type: paper
     id: "doi:10.1112/S1461157000000346"
@@ -171,9 +185,8 @@ sources:
     relationship: background
     note: >-
       Numerical and geometric exploration of the feasible (lam2 / lam1, lam3 / lam1) region for
-      bounded planar domains, contextualizing the original 13-segment certified piecewise-affine
-      upper-bound curve proved in Theorem 1.2 (planar_dirichlet_certified_curve_lt) of this
-      formalization.
+      bounded planar domains, contextualizing the 13-segment certified piecewise-affine upper-bound
+      curve proved in Theorem 1.2 (planar_dirichlet_certified_curve_lt) in this project.
   - title: "Heat Kernels and Spectral Theory"
     type: book
     id: "doi:10.1017/CBO9780511566158"
@@ -207,18 +220,28 @@ sources:
     note: >-
       Unrefereed preprint motivating the optional conditional hypothesis hRG in Corollary 1.3
       (planar_dirichlet_reciprocal_gap_sum_ratio_lt), whose bound (lam2 + lam3) / lam1 <
-      1345251 / 256000 is original to this formalization. Theorems 1.1 and 1.2 do not depend on hRG
-      or this preprint.
+      1345251 / 256000 was obtained in this project (with global novelty unknown). Theorems 1.1 and
+      1.2 do not depend on hRG or this preprint.
 status:
   scope: >-
     Complete sorry-free Lean 4.35.0 formalization of all 10 headline theorems in Challenge.lean
     using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
     native_decide, and zero sorries outside Challenge.lean. All 360 integer dual SDP certificates
     and BSP coverage trees across the 13 subintervals of [189/125, 2539/1000] are verified inside
-    Lean's kernel via decide on mkRat-reducible arithmetic. Constructing the spectral resolution of
-    the Dirichlet Laplacian from scratch in Mathlib, instantiating DirichletFirstThreeSpectrum on a
-    concrete planar domain, proving the Ashbaugh-Benguria 1992 inequality (hAB), and proving the
-    reciprocal-gap inequality (hRG) are outside the scope of this formalization.
+    Lean's kernel via decide on mkRat-reducible arithmetic. Weak gradients in MemH1Zero are defined
+    directly via Sobolev H^1(R^2)-norm approximation by C^1_c(Omega) test functions; separately,
+    planarLaplacian_eq_mathlib_laplacian identifies the classical Laplacian of a C^2 function with
+    Mathlib's Laplacian.laplacian after coordinate change, and greens_first_identity_testFunction
+    pairs the classical gradient of a C^2 function with that of a compactly supported C^1 test
+    function (neither theorem formally relates MemH1Zero's weak gradient to a Mathlib weak
+    derivative). DirichletFirstThreeSpectrum Omega is a sufficient weak-spectral interface whose
+    rayleigh_lam3 field only requires S.lam3 to be a lower bound on Rayleigh quotients orthogonal
+    to u1 and u2 (not equality with the variational infimum), so applying the bounds to the actual
+    Dirichlet spectrum relies externally on the classical min-max theorem to supply the true third
+    eigenvalue lam3. Constructing the spectral resolution of the Dirichlet Laplacian from scratch
+    in Mathlib, instantiating DirichletFirstThreeSpectrum on a concrete planar domain, proving the
+    Ashbaugh-Benguria 1992 inequality (hAB), and proving the reciprocal-gap inequality (hRG) are
+    outside the scope of this formalization.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -241,37 +264,52 @@ automation:
   notes: >-
     Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
     proofs, checking that all 10 theorem declarations in Solution.lean match the types in
-    Challenge.lean using only the permitted standard axioms. The classical PDE existence and
-    regularity theory justifying that every bounded open planar domain admits a
-    DirichletFirstThreeSpectrum (including Davies's L^infty bound for u_1), the Ashbaugh-Benguria
-    1992 inequality (hAB), the Li-Tang-Zhang 2026 reciprocal-gap hypothesis (hRG), and literature
-    comparisons are not verified by Lean's kernel.
+    Challenge.lean using only the permitted standard axioms. The classical PDE existence,
+    regularity, and min-max variational theory justifying that every bounded open planar domain
+    admits a DirichletFirstThreeSpectrum with the true third eigenvalue lam3 as input (including
+    Davies's L^infty bound for u_1), the Ashbaugh-Benguria 1992 inequality (hAB), the
+    Li-Tang-Zhang 2026 reciprocal-gap hypothesis (hRG), and literature comparisons are not
+    verified by Lean's kernel.
 fidelity:
   divergences: >-
-    Four modeling and trust-boundary details deserve explicit disclosure:
-    (1) Weak PDE spectral interface (DirichletFirstThreeSpectrum Omega): Rather than constructing
-    the self-adjoint spectral resolution of the Dirichlet Laplacian -Delta_Omega from scratch in
-    Mathlib, the theorems quantify over a bounded open planar domain Omega subset R^2 equipped with
-    a structure DirichletFirstThreeSpectrum Omega packaging 0 < lam1 <= lam2 <= lam3 and two
-    L^2-orthonormal weak eigenfunctions u1, u2 in MemH1Zero Omega (defined concretely as the
-    H^1(R^2) norm closure of C^1_c(Omega)), the weak eigenvalue identities for u1 and u2, the
-    Rayleigh-Ritz variational lower bound for lam3, and a pointwise nonnegative bounded
-    representative of u1 (u1_nonneg, u1_le_upper). Analytically, every bounded open planar domain
-    without boundary regularity admits such a representative (via Davies 1989 heat-kernel /
-    free-resolvent domination ||u_1||_infty <= (lam1 / pi)^(1/2) ||u_1||_2), and
-    planarLaplacian_eq_mathlib_laplacian + greens_first_identity_testFunction certify that our
-    weak gradient and Laplacian match Mathlib's Laplacian.laplacian on EuclideanSpace R (Fin 2).
-    However, no concrete planar domain (such as a disk or rectangle) is instantiated as a
+    Five modeling and trust-boundary details deserve explicit disclosure:
+    (1) Sufficient weak-spectral interface (DirichletFirstThreeSpectrum Omega): Rather than
+    constructing the self-adjoint spectral resolution of the Dirichlet Laplacian -Delta_Omega from
+    scratch in Mathlib, the theorems quantify over a bounded open planar domain Omega subset R^2
+    equipped with a structure DirichletFirstThreeSpectrum Omega packaging 0 < lam1 <= lam2 <= lam3,
+    two L^2-orthonormal weak eigenfunctions u1, u2 in MemH1Zero Omega, the weak eigenvalue
+    identities for u1 and u2, the Rayleigh lower bound rayleigh_lam3, and a pointwise nonnegative
+    bounded representative of u1 (u1_nonneg, u1_le_upper, justified analytically on arbitrary
+    bounded open planar domains without boundary regularity via Davies 1989 heat-kernel /
+    free-resolvent domination ||u_1||_infty <= (lam1 / pi)^(1/2) ||u_1||_2). Crucially,
+    DirichletFirstThreeSpectrum Omega is a sufficient interface rather than a variational
+    characterization identifying the third eigenvalue by itself: rayleigh_lam3 requires only that
+    S.lam3 be a lower bound on Rayleigh quotients of functions in MemH1Zero Omega orthogonal to u1
+    and u2, without requiring equality with the variational infimum or an orthogonal test function
+    attaining S.lam3. Thus any number in [lam2, lambda_3] satisfies the record fields; applying the
+    proved upper bounds to the actual Dirichlet spectrum of Omega relies externally on the
+    classical min-max theorem to supply the true third eigenvalue lambda_3 as S.lam3. Furthermore,
+    no concrete planar domain (such as a disk or rectangle) is instantiated as a
     DirichletFirstThreeSpectrum in Lean, so non-vacuity of DirichletFirstThreeSpectrum Omega rests
     on standard PDE spectral theory rather than a Lean witness.
-    (2) External Ashbaugh-Benguria 1992 hypothesis (hAB): Theorem 1.1
+    (2) Classical Laplacian / Green's identity vs. MemH1Zero Sobolev weak gradients: MemH1Zero
+    Omega u du defines the weak gradient du concretely via Sobolev H^1(R^2)-norm approximation by
+    C^1_c(Omega) test functions (phi_n -> u and planeGrad (phi_n) -> du in L^2). Separately,
+    planarLaplacian_eq_mathlib_laplacian identifies the classical Laplacian of a C^2 function on
+    R x R with Mathlib's Laplacian.laplacian on EuclideanSpace R (Fin 2) after the coordinate
+    equivalence planeEuclideanEquiv, and greens_first_identity_testFunction proves classical
+    Green's first identity pairing the classical gradient of a C^2 function with the classical
+    gradient of a compactly supported C^1 test function in C^1_c(Omega). Neither theorem formally
+    establishes compatibility between the weak gradient du supplied by MemH1Zero and a Mathlib weak
+    derivative.
+    (3) External Ashbaugh-Benguria 1992 hypothesis (hAB): Theorem 1.1
     (planar_dirichlet_third_eigenvalue_ratio_lt and planar_dirichlet_sum_eigenvalue_ratio_lt) takes
     hAB : S.lam2 / S.lam1 <= ashbaughBenguriaConstant as an explicit hypothesis, where
     ashbaughBenguriaConstant := (besselFirstZeroOne / besselFirstZeroZero)^2 is defined directly
     from Mathlib's Complex.besselJ. The planar (n = m = 2) case of Yang's first inequality (Yang
     1991) is NOT assumed as an external hypothesis; it is formalized from Mathlib primitives in
     yang_first_inequality_planar following Yang's projected coordinate trial-function argument.
-    (3) Optional unrefereed reciprocal-gap hypothesis (hRG) and Lean division convention:
+    (4) Optional unrefereed reciprocal-gap hypothesis (hRG) and Lean division convention:
     Corollary 1.3 (planar_dirichlet_reciprocal_gap_sum_ratio_lt) takes an additional hypothesis
     hRG : 2 / (ashbaughBenguriaConstant - 1) <= S.lam1 / (S.lam2 - S.lam1) + S.lam1 / (S.lam3 -
     S.lam1), motivated by the unrefereed preprint Li, Tang, and Zhang (arXiv:2607.01135, 2026).
@@ -281,7 +319,7 @@ fidelity:
     at x <= 281 / 125 (where hRG is unused and the bound holds unconditionally from Yang +
     certificates) versus x >= 281 / 125 (where S.lam2 - S.lam1 > 0 and S.lam3 - S.lam1 > 0
     strictly, so no zero-denominator evaluation ever occurs).
-    (4) Public AffineBoundSegment vs internal IntervalSpec: To keep Challenge.lean concise and
+    (5) Public AffineBoundSegment vs internal IntervalSpec: To keep Challenge.lean concise and
     independent of SDP relaxation parameters (beta, alpha, gamma), Theorem 1.2
     (planar_dirichlet_certified_curve_lt) is stated over AffineBoundSegment records containing
     only the 4 rational endpoints (xLo, xHi, tLo, tHi) in certifiedCurveSegments, and MainBounds
@@ -298,21 +336,20 @@ review:
     2026-12-10 found no prior formalization of planar Dirichlet Laplacian eigenvalue ratio bounds
     or Yang's first inequality in the registry. No exhaustive literature search for later bounds
     beyond the specifically cited Ashbaugh-Benguria (1996) and Chen-Zheng (2011) benchmarks was
-    performed, so any wider claim of global priority ("best previously published") is explicitly
-    left open.
+    performed, so universal novelty and priority outside those named benchmarks are unknown.
 alignment:
   namespace: DirichletEigenvalueRatioBounds
   statements:
-    - source: "Agreement of planarLaplacian with Mathlib's Laplacian.laplacian on EuclideanSpace R (Fin 2)"
+    - source: "Classical Laplacian comparison: agreement of planarLaplacian for a C^2 function on R x R with Mathlib's Laplacian.laplacian on EuclideanSpace R (Fin 2) after coordinate change"
       lean: "DirichletEigenvalueRatioBounds.planarLaplacian_eq_mathlib_laplacian"
       module: Challenge
       status: proved
-      note: "Certifies compatibility between the weak planar Laplacian on R x R and Mathlib's InnerProductSpace.instLaplacian."
-    - source: "Green's first identity on R^2: integral(grad u . grad phi) = integral((-Delta u) phi) for u in C^2(R^2) and phi in C^1_c(Omega)"
+      note: "Identifies the classical Laplacian of a C^2 function on R x R with Mathlib's Laplacian.laplacian on EuclideanSpace R (Fin 2) via planeEuclideanEquiv; does not formally relate MemH1Zero's weak gradient to a Mathlib weak derivative."
+    - source: "Classical Green's first identity on R^2: pairing the classical gradient of u in C^2(R^2) with the classical gradient of phi in C^1_c(Omega) gives integral(grad u . grad phi) = integral((-Delta u) phi)"
       lean: "DirichletEigenvalueRatioBounds.greens_first_identity_testFunction"
       module: Challenge
       status: proved
-      note: "Proved via 2D Fubini and 1D Fundamental Theorem of Calculus from Mathlib primitives."
+      note: "Classical C^2 / C^1_c(Omega) integration-by-parts identity proved via 2D Fubini and 1D Fundamental Theorem of Calculus from Mathlib primitives; weak gradients in MemH1Zero are defined separately by Sobolev H^1(R^2) approximation."
     - source: "First positive zero j_{0,1} of Complex.besselJ 0 is attained as sInf and satisfies 24048/10000 < j_{0,1} < 3"
       lean: "DirichletEigenvalueRatioBounds.besselFirstZeroZero_mem_and_bounds"
       module: Challenge
@@ -337,19 +374,19 @@ alignment:
       lean: "DirichletEigenvalueRatioBounds.planar_dirichlet_certified_curve_lt"
       module: Challenge
       status: proved
-      note: "Original to this formalization; backed by 360 kernel-checked exact integer dual SDP certificates and BSP coverage trees across 13 subintervals."
+      note: "Obtained in this project (universal novelty unknown); backed by 360 kernel-checked exact integer dual SDP certificates and BSP coverage trees across 13 subintervals."
     - source: "Theorem 1.1 (first bound): under Ashbaugh-Benguria (hAB), lam3 / lam1 < 3775663 / 1024000 (< 3.6872)"
       lean: "DirichletEigenvalueRatioBounds.planar_dirichlet_third_eigenvalue_ratio_lt"
       module: Challenge
       status: proved
-      note: "Original to this formalization; improves upon the cited 3.83103 benchmark of Ashbaugh-Benguria (1996), leaving wider global-priority claims open."
+      note: "Obtained in this project; improves upon the cited 3.83103 benchmark of Ashbaugh-Benguria (1996), with universal novelty beyond the named benchmarks unknown."
     - source: "Theorem 1.1 (second bound): under Ashbaugh-Benguria (hAB), (lam2 + lam3) / lam1 < 5400747 / 1024000 (< 5.2742)"
       lean: "DirichletEigenvalueRatioBounds.planar_dirichlet_sum_eigenvalue_ratio_lt"
       module: Challenge
       status: proved
-      note: "Original to this formalization; improves upon the cited 5.3507 benchmark of Chen-Zheng (2011), leaving wider global-priority claims open."
+      note: "Obtained in this project; improves upon the cited 5.3507 benchmark of Chen-Zheng (2011), with universal novelty beyond the named benchmarks unknown."
     - source: "Corollary 1.3: under Ashbaugh-Benguria (hAB) and the planar reciprocal-gap hypothesis (hRG), (lam2 + lam3) / lam1 < 1345251 / 256000 (< 5.2549)"
       lean: "DirichletEigenvalueRatioBounds.planar_dirichlet_reciprocal_gap_sum_ratio_lt"
       module: Challenge
       status: proved
-      note: "Original to this formalization; conditional on the unrefereed preprint hypothesis hRG (Li-Tang-Zhang 2026, arXiv:2607.01135), which is only invoked for lam2 / lam1 >= 281 / 125."
+      note: "Obtained in this project (universal novelty unknown); conditional on the unrefereed preprint hypothesis hRG (Li-Tang-Zhang 2026, arXiv:2607.01135), which is only invoked for lam2 / lam1 >= 281 / 125."

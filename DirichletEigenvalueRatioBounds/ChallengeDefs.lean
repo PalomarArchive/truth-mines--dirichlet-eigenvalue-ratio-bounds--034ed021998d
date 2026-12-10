@@ -48,8 +48,9 @@ noncomputable def planeEuclideanEquiv : Plane ≃L[ℝ] EuclideanSpace ℝ (Fin 
   (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm.trans
     (WithLp.linearEquiv 2 ℝ (Fin 2 → ℝ)).symm.toContinuousLinearEquiv
 
-/-- Concrete `H¹_0(Ω)` membership as the `H¹(ℝ²)` norm closure of `C¹_c(Ω)` test functions,
-carrying an explicit weak gradient `du : Plane → Plane`. -/
+/-- Concrete `H¹_0(Ω)` membership defined as the `H¹(ℝ²)` norm closure of `C¹_c(Ω)` test
+functions, defining the weak gradient `du : Plane → Plane` by Sobolev `L²` approximation from the
+classical gradients `planeGrad (φ n)`. -/
 structure MemH1Zero (Ω : Set Plane) (u : Plane → ℝ) (du : Plane → Plane) : Prop where
   aestronglyMeasurable_val : AEStronglyMeasurable u volume
   aestronglyMeasurable_grad_fst : AEStronglyMeasurable (fun p => (du p).1) volume
@@ -64,9 +65,13 @@ structure MemH1Zero (Ω : Set Plane) (u : Plane → ℝ) (du : Plane → Plane) 
     Tendsto (fun n => ∫ p : Plane, ((planeGrad (φ n) p).1 - (du p).1) ^ 2) atTop (𝓝 0) ∧
     Tendsto (fun n => ∫ p : Plane, ((planeGrad (φ n) p).2 - (du p).2) ^ 2) atTop (𝓝 0)
 
-/-- Weak variational characterization of the first three Dirichlet Laplacian eigenvalues
-`0 < lam1 ≤ lam2 ≤ lam3` and first two `L²`-orthonormal eigenfunctions `u1, u2 ∈ H¹_0(Ω)` on a
-bounded open planar domain `Ω ⊂ ℝ²`, with a pointwise nonnegative bounded representative of `u1`. -/
+/-- Sufficient weak-spectral interface for the first three Dirichlet Laplacian eigenvalues
+`0 < lam1 ≤ lam2 ≤ lam3` and first two `L²`-orthonormal weak eigenfunctions `u1, u2 ∈ H¹_0(Ω)` on
+a bounded open planar domain `Ω ⊂ ℝ²`, with a pointwise nonnegative bounded representative of `u1`.
+This record does not by itself identify `lam3` variationally: `rayleigh_lam3` requires only that
+`lam3` is a lower bound on Rayleigh quotients orthogonal to `u1` and `u2` (not equality with the
+variational infimum). Applying the theorems to the actual Dirichlet spectrum relies externally on
+the classical min–max theorem to supply the true third eigenvalue `λ₃` as `lam3`. -/
 structure DirichletFirstThreeSpectrum (Ω : Set Plane) where
   isOpen_domain : IsOpen Ω
   isBounded_domain : Bornology.IsBounded Ω

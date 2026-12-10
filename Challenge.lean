@@ -22,23 +22,31 @@ Dirichlet Laplacian eigenvalues `0 < λ₁ ≤ λ₂ ≤ λ₃` on bounded open 
 - **Corollary 1.3** (`planar_dirichlet_reciprocal_gap_sum_ratio_lt`): under `hAB` together with
   the planar reciprocal-gap inequality `hRG`,
   `(λ₂ + λ₃) / λ₁ < 1345251 / 256000` (`< 5.2549`).
-- **Foundational bridges**: compatibility of `planarLaplacian` with Mathlib's
-  `Laplacian.laplacian` on `EuclideanSpace ℝ (Fin 2)`, Green's first identity for `C²` functions
-  against `C¹_c(Ω)` test functions, rational bounds on the first positive zeros `j_{0,1}, j_{1,1}`
+- **Classical operator identities, Bessel bounds, and Yang's inequality**: identification of the
+  classical Laplacian `planarLaplacian` of a `C²` function with Mathlib's `Laplacian.laplacian` on
+  `EuclideanSpace ℝ (Fin 2)` after the coordinate change `planeEuclideanEquiv`, classical Green's
+  first identity pairing the classical gradient of a `C²` function with that of a compactly
+  supported `C¹_c(Ω)` test function, rational bounds on the first positive zeros `j_{0,1}, j_{1,1}`
   of Mathlib's `Complex.besselJ`, and a first-principles proof of Yang's first inequality in
   dimension 2 (`yang_first_inequality_planar`).
 
 ## Scope and trust boundary
 
-- `DirichletFirstThreeSpectrum Ω` packages the weak variational characterization of the first
-  three Dirichlet eigenvalues and first two `L²`-orthonormal eigenfunctions in `MemH1Zero Ω`
-  (defined as the `H¹(ℝ²)` norm closure of `C¹_c(Ω)`), including pointwise nonnegativity and
-  boundedness of the ground-state representative (`u1_nonneg`, `u1_le_upper`, justified
-  analytically on arbitrary bounded open planar domains without boundary regularity by
-  free-resolvent / heat-kernel domination `‖u₁‖_∞ ≤ (λ₁ / π)^(1/2) ‖u₁‖_2`, Davies 1989).
-  Constructing the spectral resolution of `-Δ_Ω` from scratch in Mathlib or instantiating
-  `DirichletFirstThreeSpectrum Ω` on a concrete planar domain is outside the scope of this
-  formalization.
+- `DirichletFirstThreeSpectrum Ω` is a sufficient weak-spectral interface rather than a full
+  variational characterization identifying the third eigenvalue by itself: it packages
+  `0 < λ₁ ≤ λ₂ ≤ λ₃`, two `L²`-orthonormal weak eigenfunctions `u1, u2` in `MemH1Zero Ω`
+  (with `u1_nonneg` and `u1_le_upper`, justified analytically on arbitrary bounded open planar
+  domains without boundary regularity by Davies 1989 heat-kernel domination
+  `‖u₁‖_∞ ≤ (λ₁ / π)^(1/2) ‖u₁‖_2`), and `rayleigh_lam3`. Because `rayleigh_lam3` requires only
+  that `S.lam3` be a lower bound on Rayleigh quotients orthogonal to `u1` and `u2` (not equality
+  with the variational infimum), applying the bounds to the actual Dirichlet spectrum relies
+  externally on the classical min–max theorem to supply the true third eigenvalue `λ₃` as `S.lam3`.
+  Constructing the spectral resolution of `-Δ_Ω` in Mathlib or instantiating
+  `DirichletFirstThreeSpectrum Ω` on a concrete planar domain is outside scope.
+- `MemH1Zero Ω u du` defines the weak gradient `du` via `H¹(ℝ²)`-norm Sobolev approximation by
+  `C¹_c(Ω)` test functions; `planarLaplacian_eq_mathlib_laplacian` and
+  `greens_first_identity_testFunction` are classical `C²` / `C¹_c(Ω)` identities and do not
+  formally relate `MemH1Zero`'s weak gradient to a Mathlib weak derivative.
 - `hAB : S.lam2 / S.lam1 ≤ ashbaughBenguriaConstant` (Ashbaugh–Benguria 1992,
   `doi:10.2307/2946578`) is the sole external spectral theorem hypothesis for Theorem 1.1.
   Yang's first inequality (1991) is proved from first principles in Lean.
@@ -80,8 +88,9 @@ noncomputable def planeEuclideanEquiv : Plane ≃L[ℝ] EuclideanSpace ℝ (Fin 
   (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).symm.trans
     (WithLp.linearEquiv 2 ℝ (Fin 2 → ℝ)).symm.toContinuousLinearEquiv
 
-/-- Concrete `H¹_0(Ω)` membership as the `H¹(ℝ²)` norm closure of `C¹_c(Ω)` test functions,
-carrying an explicit weak gradient `du : Plane → Plane`. -/
+/-- Concrete `H¹_0(Ω)` membership defined as the `H¹(ℝ²)` norm closure of `C¹_c(Ω)` test
+functions, defining the weak gradient `du : Plane → Plane` by Sobolev `L²` approximation from the
+classical gradients `planeGrad (φ n)`. -/
 structure MemH1Zero (Ω : Set Plane) (u : Plane → ℝ) (du : Plane → Plane) : Prop where
   aestronglyMeasurable_val : AEStronglyMeasurable u volume
   aestronglyMeasurable_grad_fst : AEStronglyMeasurable (fun p => (du p).1) volume
@@ -96,9 +105,13 @@ structure MemH1Zero (Ω : Set Plane) (u : Plane → ℝ) (du : Plane → Plane) 
     Tendsto (fun n => ∫ p : Plane, ((planeGrad (φ n) p).1 - (du p).1) ^ 2) atTop (𝓝 0) ∧
     Tendsto (fun n => ∫ p : Plane, ((planeGrad (φ n) p).2 - (du p).2) ^ 2) atTop (𝓝 0)
 
-/-- Weak variational characterization of the first three Dirichlet Laplacian eigenvalues
-`0 < lam1 ≤ lam2 ≤ lam3` and first two `L²`-orthonormal eigenfunctions `u1, u2 ∈ H¹_0(Ω)` on a
-bounded open planar domain `Ω ⊂ ℝ²`, with a pointwise nonnegative bounded representative of `u1`. -/
+/-- Sufficient weak-spectral interface for the first three Dirichlet Laplacian eigenvalues
+`0 < lam1 ≤ lam2 ≤ lam3` and first two `L²`-orthonormal weak eigenfunctions `u1, u2 ∈ H¹_0(Ω)` on
+a bounded open planar domain `Ω ⊂ ℝ²`, with a pointwise nonnegative bounded representative of `u1`.
+This record does not by itself identify `lam3` variationally: `rayleigh_lam3` requires only that
+`lam3` is a lower bound on Rayleigh quotients orthogonal to `u1` and `u2` (not equality with the
+variational infimum). Applying the theorems to the actual Dirichlet spectrum relies externally on
+the classical min–max theorem to supply the true third eigenvalue `λ₃` as `lam3`. -/
 structure DirichletFirstThreeSpectrum (Ω : Set Plane) where
   isOpen_domain : IsOpen Ω
   isBounded_domain : Bornology.IsBounded Ω
@@ -178,15 +191,17 @@ def certifiedCurveSegments : List AffineBoundSegment :=
    ⟨12 / 5, 5 / 2, 117319 / 40960, 11351 / 4096⟩,
    ⟨5 / 2, 2539 / 1000, 11351 / 4096, 2800811 / 1024000⟩]
 
-/-- Agreement of `planarLaplacian` with Mathlib's `Laplacian.laplacian` on
-`EuclideanSpace ℝ (Fin 2)`. -/
+/-- Classical Laplacian comparison: agreement of `planarLaplacian` for a `C²` function on
+`Plane = ℝ × ℝ` with Mathlib's `Laplacian.laplacian` on `EuclideanSpace ℝ (Fin 2)` after the
+coordinate change `planeEuclideanEquiv`. -/
 theorem planarLaplacian_eq_mathlib_laplacian {u : Plane → ℝ} (hu : ContDiff ℝ 2 u) (p : Plane) :
     planarLaplacian u p =
       (Laplacian.laplacian (u ∘ planeEuclideanEquiv.symm)) (planeEuclideanEquiv p) := by
   sorry
 
-/-- Green's first identity on `ℝ × ℝ`: for `u ∈ C²(ℝ²)` and `φ ∈ C¹_c(Ω)`,
-`∫ ∇u · ∇φ = ∫ (-Δu) φ`. -/
+/-- Classical Green's first identity on `ℝ × ℝ`: pairing the classical gradient `planeGrad u` of
+`u ∈ C²(ℝ²)` with the classical gradient `planeGrad φ` of a compactly supported `C¹` test function
+`φ ∈ C¹_c(Ω)` yields `∫ ∇u · ∇φ = ∫ (-Δu) φ`. -/
 theorem greens_first_identity_testFunction {Ω : Set Plane} {u φ : Plane → ℝ}
     (hu : ContDiff ℝ 2 u) (hφ : IsTestFunction Ω φ) :
     ∫ p : Plane, euclidDot (planeGrad u p) (planeGrad φ p) =
@@ -228,7 +243,7 @@ theorem yang_first_inequality_planar {Ω : Set Plane} (S : DirichletFirstThreeSp
   sorry
 
 /-- **Theorem 1.2**: On each of the 13 certified rational segments `I ∈ certifiedCurveSegments`
-covering `[189 / 125, 2539 / 1000]`, every bounded planar Dirichlet spectrum `S` with
+covering `[189 / 125, 2539 / 1000]`, every `S : DirichletFirstThreeSpectrum Ω` with
 `S.lam2 / S.lam1 ∈ [I.xLo, I.xHi]` satisfies `S.lam3 / S.lam1 < I.eval (S.lam2 / S.lam1)`. -/
 theorem planar_dirichlet_certified_curve_lt
     {Ω : Set Plane} (S : DirichletFirstThreeSpectrum Ω)
