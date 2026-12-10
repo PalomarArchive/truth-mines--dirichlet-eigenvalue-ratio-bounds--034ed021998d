@@ -1,0 +1,7 @@
+module
+
+public import DirichletEigenvalueRatioBounds.ChallengeDefs
+public import DirichletEigenvalueRatioBounds.SobolevCalculus
+public import DirichletEigenvalueRatioBounds.BesselZeroRatio
+public import DirichletEigenvalueRatioBounds.YangInequality
+public import DirichletEigenvalueRatioBounds.MainBounds

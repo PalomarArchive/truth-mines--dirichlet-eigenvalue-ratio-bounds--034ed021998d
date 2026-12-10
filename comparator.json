@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DirichletEigenvalueRatioBounds.planarLaplacian_eq_mathlib_laplacian",
+    "DirichletEigenvalueRatioBounds.greens_first_identity_testFunction",
+    "DirichletEigenvalueRatioBounds.besselFirstZeroZero_mem_and_bounds",
+    "DirichletEigenvalueRatioBounds.besselFirstZeroOne_mem_and_bounds",
+    "DirichletEigenvalueRatioBounds.ashbaughBenguriaConstant_lt_rational",
+    "DirichletEigenvalueRatioBounds.yang_first_inequality_planar",
+    "DirichletEigenvalueRatioBounds.planar_dirichlet_certified_curve_lt",
+    "DirichletEigenvalueRatioBounds.planar_dirichlet_third_eigenvalue_ratio_lt",
+    "DirichletEigenvalueRatioBounds.planar_dirichlet_sum_eigenvalue_ratio_lt",
+    "DirichletEigenvalueRatioBounds.planar_dirichlet_reciprocal_gap_sum_ratio_lt"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

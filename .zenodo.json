@@ -1,0 +1,86 @@
+{
+  "title": "Improved Upper Bounds for Planar Dirichlet Laplacian Eigenvalue Ratios (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving improved universal upper bounds for the ratios of the first three Dirichlet Laplacian eigenvalues of any bounded open planar domain equipped with a weak first-three Dirichlet spectrum: under the Ashbaugh-Benguria inequality lam2 / lam1 <= (j_{1,1} / j_{0,1})^2 (Ann. of Math. 135, 1992), we prove lam3 / lam1 < 3775663 / 1024000 (< 3.6872, improving 3.83103 of Ashbaugh-Benguria 1996) and (lam2 + lam3) / lam1 < 5400747 / 1024000 (< 5.2742, improving 5.3507 of Chen-Zheng 2011), via a first-principles proof of Yang's first inequality in dimension 2, concrete H^1_0 / W^{1,1}_0 Sobolev moment identities for nonlinear power trial functions, and 360 kernel-checked dual semidefinite certificates covering 13 rational subintervals of [189/125, 2539/1000]. Under the additional reciprocal-gap hypothesis of Li-Tang-Zhang (2026 preprint, arXiv:2607.01135), we also obtain (lam2 + lam3) / lam1 < 1345251 / 256000 (< 5.2549). Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Dirichlet Laplacian",
+    "eigenvalue ratios",
+    "Payne-Polya-Weinberger conjecture",
+    "Ashbaugh-Benguria inequality",
+    "Yang inequality",
+    "spectral geometry",
+    "semidefinite programming",
+    "certified moment relaxation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.2307/2946578",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.jde.2010.10.009",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/CBO9780511566165.007",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.math/0008087",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1002/sapm1956351289",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF00276187",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/0022-0396(80)90108-4",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1112/S1461157000000346",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.math/0203231",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1017/CBO9780511566158",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/3-7643-7706-2",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2607.01135",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}
